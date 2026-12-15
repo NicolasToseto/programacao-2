@@ -1,0 +1,196 @@
+
+Exercício 1 Funções
+
+
+lista_alunos = []
+
+def inserir_aluno():
+    nome = input("Digite o nome do aluno para inserir: ")
+    lista_alunos.append(nome)
+    print(f"[OK] O aluno {nome} foi inserido.")
+    print("Lista atual:", lista_alunos)
+
+def consultar_aluno():
+    nome = input("Digite o nome para consultar na lista de alunos: ")
+
+    posicao = -1
+    for i in range(len(lista_alunos)):
+        if lista_alunos[i].lower() == nome.lower():
+            posicao = i
+            break
+
+    if posicao != -1:
+        print(f"[OK] O aluno {lista_alunos[posicao]} está na posição {posicao}.")
+    else:
+        print(f"[AVISO] O aluno {nome} não está na lista.")
+
+    print("Lista atual:", lista_alunos)
+
+def excluir_aluno():
+    print("Excluir por: 1 | Nome   2 | Posição")
+    r = input("Digite a opção: ")
+
+    if r == "1":
+        nome = input("Digite o nome do aluno para excluir: ")
+
+        posicao = -1
+        for i in range(len(lista_alunos)):
+            if lista_alunos[i].lower() == nome.lower():
+                posicao = i
+                break
+
+        if posicao != -1:
+            excluido = lista_alunos.pop(posicao)
+            print(f"[OK] O aluno {excluido} foi excluído.")
+        else:
+            print(f"[AVISO] O aluno {nome} não está na lista.")
+
+    elif r == "2":
+        pos = int(input("Digite a posição para excluir: "))
+
+        if pos >= 0 and pos < len(lista_alunos):
+            excluido = lista_alunos.pop(pos)
+            print(f"[OK] O aluno {excluido} da posição {pos} foi excluído.")
+        else:
+            print(f"[AVISO] A posição {pos} não existe na lista.")
+
+    else:
+        print("[ERRO] Opção inválida.")
+
+    print("Lista atual:", lista_alunos)
+
+def ordenar_alunos():
+    print("Ordenar em: 1 | Crescente   2 | Decrescente")
+    r = input("Digite a opção: ")
+
+    if r == "1":
+        lista_alunos.sort(key=str.lower)
+        print("[OK] Lista ordenada em ordem crescente.")
+
+    elif r == "2":
+        lista_alunos.sort(key=str.lower, reverse=True)
+        print("[OK] Lista ordenada em ordem decrescente.")
+
+    else:
+        print("[ERRO] Opção inválida.")
+
+    print("Lista atual:", lista_alunos)
+
+def maior_aluno():
+    if len(lista_alunos) > 0:
+        print(
+            f"[OK] O último aluno na ordem alfabética é "
+            f"{max(lista_alunos, key=str.lower)}."
+        )
+    else:
+        print("[AVISO] A lista está vazia.")
+
+    print("Lista atual:", lista_alunos)
+
+def menor_aluno():
+    if len(lista_alunos) > 0:
+        print(
+            f"[OK] O primeiro aluno na ordem alfabética é "
+            f"{min(lista_alunos, key=str.lower)}."
+        )
+    else:
+        print("[AVISO] A lista está vazia.")
+
+    print("Lista atual:", lista_alunos)
+
+def mostrar_alunos():
+    print("Lista atual:", lista_alunos)
+    print(f"Quantidade de alunos: {len(lista_alunos)}")
+
+def atualizar_aluno():
+    nome = input("Digite o nome do aluno que será atualizado: ")
+
+    posicao = -1
+    for i in range(len(lista_alunos)):
+        if lista_alunos[i].lower() == nome.lower():
+            posicao = i
+            break
+
+    if posicao != -1:
+        antigo = lista_alunos[posicao]
+        novo_nome = input("Digite o novo nome: ")
+        lista_alunos[posicao] = novo_nome
+
+        print(f"[OK] O aluno {antigo} agora se chama {novo_nome}.")
+    else:
+        print(f"[AVISO] O aluno {nome} não está na lista.")
+
+    print("Lista atual:", lista_alunos)
+
+def mostrar_menu():
+    print()
+    print("========== MENU ==========")
+    print("1 | Inserir um aluno")
+    print("2 | Consultar um aluno")
+    print("3 | Excluir um aluno")
+    print("4 | Ordenar a lista de alunos")
+    print("5 | Maior (último na ordem alfabética)")
+    print("6 | Menor (primeiro na ordem alfabética)")
+    print("7 | Mostrar todos os alunos")
+    print("8 | Atualizar o nome de um aluno")
+    print("0 | Sair")
+    print("==========================")
+
+def voltar_menu():
+    resposta = ""
+
+    while resposta != "1" and resposta != "0":
+        print()
+        print("1 | Voltar ao menu   0 | Sair do programa")
+        resposta = input("Digite a opção: ")
+
+        if resposta != "1" and resposta != "0":
+            print("[ERRO] Opção inválida.")
+
+    return resposta
+
+def main():
+    while True:
+        mostrar_menu()
+        op = input("Digite a opção: ")
+
+        if op == "1":
+            inserir_aluno()
+
+        elif op == "2":
+            consultar_aluno()
+
+        elif op == "3":
+            excluir_aluno()
+
+        elif op == "4":
+            ordenar_alunos()
+
+        elif op == "5":
+            maior_aluno()
+
+        elif op == "6":
+            menor_aluno()
+
+        elif op == "7":
+            mostrar_alunos()
+
+        elif op == "8":
+            atualizar_aluno()
+
+        elif op == "0":
+            break
+
+        else:
+            print("[ERRO] Opção inválida. Escolha uma opção do menu.")
+            continue
+
+        resposta = voltar_menu()
+
+        if resposta == "0":
+            break
+
+    print("Encerrando o programa. Até logo!")
+
+
+main()

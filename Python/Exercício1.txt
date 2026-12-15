@@ -1,0 +1,36 @@
+Turma = ["Nicolas", "Henrique", "Lukas", "Thiago"]
+
+cursos = set()
+listacurso = ["TDS", "SER"]
+
+for curso in listacurso:
+    cursos.add(curso)
+    
+print("Set de Cursos: ", cursos)
+print("")
+
+materiasTDS = {"Português", "Matemática", "Programação", "Filosofia"}
+print("Conjunto Inicial de Matérias: ", materiasTDS)
+print("")
+
+materiasTDS.discard("Português")
+
+print("Materias após o discard: ", materiasTDS)
+print("")
+
+materiasSER = {"Artes", "Ed.Fisica", "Química", "Espanhol", "Matemática"}
+
+intercecsao = materiasTDS & materiasSER
+uniao =  materiasTDS | materiasSER
+diferenca = materiasTDS - materiasSER
+
+print("Matérias favoritas turma TDS: ", materiasTDS)
+print("")
+print("Matérias favoritas turma SER: ", materiasSER)
+print("")
+print("Matérias em comum: ", intercecsao)
+print("")
+print("Matérias em: ", diferenca)
+print("")
+print("Todas as matérias: ", uniao)
+print("") 

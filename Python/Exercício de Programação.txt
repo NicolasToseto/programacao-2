@@ -1,0 +1,84 @@
+Exercício de Programação
+
+
+
+
+
+produtos = {"ovo": 0, "arroz": 0, "feijão": 0}
+
+def inserir():
+    nome = input("Produto: ")
+    qtd = int(input("Quantidade: "))
+    print("")
+    if nome in produtos:
+        produtos[nome] += qtd
+        print(nome + " Agora tem:", produtos[nome], "unidades")
+        print("")
+    else:
+        produtos[nome] = qtd
+        print(nome + " inserido com", qtd)
+        print("")
+
+def alterar():
+    nome = input("Produto a alterar: ")
+    print("")
+    if nome in produtos:
+        produtos[nome] = int(input("Nova quantidade: "))
+        print("")
+    else:
+        print(nome, "não existe")
+        print("")
+
+def ler():
+    nome = input("Produto: ")
+    print("")
+    if nome in produtos:
+        print(nome + ":", produtos[nome])
+        print("")
+    else:
+        print(nome, "não existe")
+        print("")
+
+def excluir():
+    nome = input("Produto a excluir: ")
+    print("")
+    removido = produtos.pop(nome, None)
+    if removido is None:
+        print(nome, "não existe")
+        print("")
+    else:
+        print("Removido:", removido)
+        print("")
+
+def percorrer():
+    for nome, qtd in produtos.items():
+        print(nome + ":", qtd)
+        print("")
+    print("Total:", sum(produtos.values()))
+    print("")
+
+op = None
+while op != 0:
+    print("1 | Inserir produto")
+    print("2 | Alterar")
+    print("3 | Leia")
+    print("4 | Excluir")
+    print("5 | Percorrer")
+    print("0 | Sair")
+    print("")
+    op = int(input("Opção: "))
+
+    if op == 1:
+        inserir()
+    elif op == 2:
+        alterar()
+    elif op == 3:
+        ler()
+    elif op == 4:
+        excluir()
+    elif op == 5:
+        percorrer()
+    elif op != 0:
+        print("")
+        print("Opção inválida")
+        print("")
