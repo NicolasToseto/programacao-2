@@ -1,0 +1,28 @@
+Exercício 2 - Programação
+
+
+var v = [];
+var p;
+
+para (var i = 0; i < 20; i = i + 1) {
+v[i] = inteiro(aleatório() * 101);}
+
+escreva(v);
+
+var menor = v[0];
+p = 0;
+
+para (var i = 0; i < 20; i = i + 1) {
+    se (v[i] < menor) {
+        menor = v[i];
+        p = i;}}
+        
+escreva("Menor: " + texto(menor));
+escreva("Posição: " + texto(p));
+
+var quantpar = 0;
+para (var i = 0; i < 20; i = i + 1){
+    se (v[i] % 2 == 0){
+        quantpar = quantpar + 1;}}
+        
+escreva("Quantidade par: " + texto(quantpar));

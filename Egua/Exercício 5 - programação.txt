@@ -1,0 +1,12 @@
+Exercício 5 - Programação
+
+var v = [10, 20, 5, 12, 45, 6];
+
+var a = 5;
+
+para (var i = 0; i < tamanho(v); i = i + 1){
+
+var produto = v[i] * a;
+
+escreva (produto);
+}

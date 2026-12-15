@@ -1,0 +1,17 @@
+Exercício 4 - Programação 
+
+var m = [[15, 40, 75], [55, 85, 30], [90, 10, 45]];
+var soma = 0;
+var i;
+
+  
+  para(i = 0; i<tamanho(m); i = i+1){
+  
+  soma=0;
+  
+  soma=soma+m[0][i]+m[1][i]+m[2][i];
+  
+  escreva("A soma dos elementos da linha "+texto(i)+" é = " + texto(soma));
+  
+  }
+  
